@@ -1,0 +1,358 @@
+/* ==========================================================
+   AURORA CARTERAS - styles.css
+   Orden: 1 Variables | 2 Base | 3 Layout | 4 Componentes
+          5 Formulario | 6 Catálogo | 7 Animaciones | 8 Responsive
+   ========================================================== */
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+  --color-primario: #7b2d4e;
+  --color-primario-oscuro: #5a1f38;
+  --color-secundario: #e8c9a0;
+  --color-fondo: #faf6f1;
+  --color-superficie: #ffffff;
+  --color-texto: #2b2b2b;
+  --color-texto-suave: #6b6b6b;
+  --color-error: #b00020;
+  --color-exito: #1b7a3d;
+
+  --fuente-titulos: Georgia, "Times New Roman", serif;
+  --fuente-texto: "Segoe UI", Roboto, Arial, sans-serif;
+
+  --espacio-s: 0.5rem;
+  --espacio-m: 1rem;
+  --espacio-l: 2rem;
+  --radio: 12px;
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.08);
+  --transicion: 0.3s ease;
+}
+
+/* ---------- 2. BASE ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fuente-texto);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  color: var(--color-primario);
+  line-height: 1.2;
+}
+
+a { color: var(--color-primario); }
+img { max-width: 100%; height: auto; display: block; }
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: 0;
+  background: var(--color-primario);
+  color: #fff;
+  padding: var(--espacio-s) var(--espacio-m);
+  z-index: 100;
+}
+.skip-link:focus { left: 0; }
+
+:focus-visible {
+  outline: 3px solid var(--color-secundario);
+  outline-offset: 2px;
+}
+
+/* ---------- 3. LAYOUT ---------- */
+.site-header {
+  background: var(--color-primario);
+  padding: var(--espacio-m);
+  display: flex;                 /* FLEXBOX */
+  flex-direction: column;
+  align-items: center;
+  gap: var(--espacio-s);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: var(--fuente-titulos);
+  font-size: 1.6rem;
+  color: #fff;
+  text-decoration: none;
+}
+.logo span { color: var(--color-secundario); }
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;                 /* FLEXBOX */
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-s);
+}
+
+.nav-list a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  transition: background var(--transicion), color var(--transicion);
+}
+.nav-list a:hover,
+.nav-list a[aria-current="page"] {
+  background: var(--color-secundario);
+  color: var(--color-primario-oscuro);
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: var(--espacio-l) var(--espacio-m);
+}
+
+.site-footer {
+  background: var(--color-primario-oscuro);
+  color: #fff;
+  text-align: center;
+  padding: var(--espacio-m);
+}
+.site-footer p { margin: 0; }
+
+/* ---------- 4. COMPONENTES ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--color-primario), var(--color-primario-oscuro));
+  color: #fff;
+  text-align: center;
+  padding: 3rem var(--espacio-m);
+  border-radius: var(--radio);
+  margin-bottom: var(--espacio-l);
+}
+.hero h1 { color: #fff; margin-top: 0; }
+
+.btn {
+  display: inline-block;
+  background: var(--color-secundario);
+  color: var(--color-primario-oscuro);
+  border: none;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--sombra);
+}
+
+.grid-3 {
+  display: grid;                 /* GRID */
+  grid-template-columns: 1fr;
+  gap: var(--espacio-m);
+}
+
+.card {
+  background: var(--color-superficie);
+  padding: var(--espacio-m);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  transition: transform var(--transicion), box-shadow var(--transicion);
+}
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+.card h3 { margin-top: 0; }
+
+/* ---------- 5. FORMULARIO ---------- */
+.contact-layout {
+  display: flex;                 /* FLEXBOX */
+  flex-direction: column;
+  gap: var(--espacio-l);
+}
+
+#form-contacto { flex: 2; }
+
+.campo { margin-bottom: var(--espacio-m); }
+
+.campo label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea {
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 3px rgba(123, 45, 78, 0.2);
+  outline: none;
+}
+
+.campo .invalido { border-color: var(--color-error); }
+.campo .valido { border-color: var(--color-exito); }
+
+.error {
+  display: block;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  min-height: 1.2em;
+}
+
+.exito {
+  color: var(--color-exito);
+  font-weight: 600;
+}
+
+.info-contacto {
+  flex: 1;
+  background: var(--color-superficie);
+  padding: var(--espacio-m);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  align-self: flex-start;
+}
+.info-contacto h2 { margin-top: 0; }
+
+/* ---------- 6. CATÁLOGO (lo genera XSLT) ---------- */
+.catalogo-grid {
+  display: grid;                 /* GRID */
+  grid-template-columns: 1fr;
+  gap: var(--espacio-m);
+  margin-bottom: var(--espacio-l);
+}
+
+.producto {
+  background: var(--color-superficie);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transicion), box-shadow var(--transicion);
+  animation: aparecer 0.6s ease both;
+}
+.producto:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+
+.producto img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.producto-info { padding: var(--espacio-m); }
+.producto-info h3 { margin: 0 0 var(--espacio-s); }
+
+.etiqueta {
+  display: inline-block;
+  background: var(--color-secundario);
+  color: var(--color-primario-oscuro);
+  padding: 0.15rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.precio {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: var(--color-primario);
+  margin: var(--espacio-s) 0 0;
+}
+
+/* Tabla accesible */
+.tabla-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--color-superficie);
+  box-shadow: var(--sombra);
+  border-radius: var(--radio);
+  overflow: hidden;
+}
+caption {
+  text-align: left;
+  font-family: var(--fuente-titulos);
+  font-size: 1.2rem;
+  color: var(--color-primario);
+  padding: var(--espacio-s) 0;
+}
+th, td {
+  padding: 0.8rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+thead th {
+  background: var(--color-primario);
+  color: #fff;
+}
+tbody tr { transition: background var(--transicion); }
+tbody tr:hover { background: #f6ebe0; }
+
+/* ---------- 7. ANIMACIONES ---------- */
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.hero, .card { animation: aparecer 0.7s ease both; }
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- 8. RESPONSIVE (3 breakpoints) ---------- */
+
+/* Breakpoint 1: MÓVIL pequeño (hasta 480px) */
+@media (max-width: 480px) {
+  .logo { font-size: 1.3rem; }
+  .hero { padding: 2rem var(--espacio-m); }
+  th, td { padding: 0.5rem; font-size: 0.9rem; }
+}
+
+/* Breakpoint 2: TABLET (desde 768px) */
+@media (min-width: 768px) {
+  .grid-3 { grid-template-columns: repeat(2, 1fr); }
+  .catalogo-grid { grid-template-columns: repeat(2, 1fr); }
+  .site-header {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+  .contact-layout { flex-direction: row; }
+}
+
+/* Breakpoint 3: ESCRITORIO (desde 1024px) */
+@media (min-width: 1024px) {
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  .catalogo-grid { grid-template-columns: repeat(3, 1fr); }
+  .hero { padding: 5rem var(--espacio-l); }
+  .hero h1 { font-size: 2.8rem; }
+}
