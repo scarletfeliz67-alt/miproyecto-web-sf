@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE catalogo SYSTEM "datos.dtd">
+<catalogo>
+  <cartera id="c1">
+    <nombre>Aurora Clásica</nombre>
+    <marca>Aurora</marca>
+    <categoria>Mano</categoria>
+    <material>Cuero sintético</material>
+    <color>Negro</color>
+    <descripcion>Cartera de mano con cierre magnético y espacio para tarjetas.</descripcion>
+    <precio moneda="USD">35.00</precio>
+    <stock>12</stock>
+    <imagen>cartera1.jpg</imagen>
+  </cartera>
+  <cartera id="c2">
+    <nombre>Luna Hombro</nombre>
+    <marca>Aurora</marca>
+    <categoria>Hombro</categoria>
+    <material>Cuero genuino</material>
+    <color>Marrón</color>
+    <descripcion>Bolso de hombro espacioso con correa ajustable.</descripcion>
+    <precio moneda="USD">89.90</precio>
+    <stock>5</stock>
+    <imagen>cartera2.jpg</imagen>
+  </cartera>
+  <cartera id="c3">
+    <nombre>Brisa Bandolera</nombre>
+    <marca>Brisa</marca>
+    <categoria>Bandolera</categoria>
+    <material>Nylon</material>
+    <color>Azul</color>
+    <descripcion>Bandolera ligera e impermeable, ideal para el día a día.</descripcion>
+    <precio moneda="USD">42.50</precio>
+    <stock>20</stock>
+    <imagen>cartera3.jpg</imagen>
+  </cartera>
+  <cartera id="c4">
+    <nombre>Rosa Mini</nombre>
+    <marca>Rosé</marca>
+    <categoria>Mano</categoria>
+    <material>Cuero sintético</material>
+    <color>Rosado</color>
+    <descripcion>Mini cartera con cadena dorada para eventos.</descripcion>
+    <precio moneda="USD">29.99</precio>
+    <stock>3</stock>
+    <imagen>cartera4.jpg</imagen>
+  </cartera>
+  <cartera id="c5">
+    <nombre>Urbana Mochila</nombre>
+    <marca>Urbana</marca>
+    <categoria>Mochila</categoria>
+    <material>Lona</material>
+    <color>Gris</color>
+    <descripcion>Mochila de estilo casual con compartimento para laptop.</descripcion>
+    <precio moneda="USD">55.00</precio>
+    <stock>15</stock>
+    <imagen>cartera5.jpg</imagen>
+  </cartera>
+  <cartera id="c6">
+    <nombre>Elegance Tote</nombre>
+    <marca>Elegance</marca>
+    <categoria>Hombro</categoria>
+    <material>Cuero genuino</material>
+    <color>Beige</color>
+    <descripcion>Tote amplio para trabajo, con bolsillo interior con cierre.</descripcion>
+    <precio moneda="USD">120.00</precio>
+    <stock>4</stock>
+    <imagen>cartera6.jpg</imagen>
+  </cartera>
+  <cartera id="c7">
+    <nombre>Sol Sobre</nombre>
+    <marca>Brisa</marca>
+    <categoria>Mano</categoria>
+    <material>Cuero sintético</material>
+    <color>Rojo</color>
+    <descripcion>Cartera tipo sobre, delgada y elegante.</descripcion>
+    <precio moneda="USD">38.75</precio>
+    <stock>9</stock>
+    <imagen>cartera7.jpg</imagen>
+  </cartera>
+  <cartera id="c8">
+    <nombre>Aventura Cruzada</nombre>
+    <marca>Urbana</marca>
+    <categoria>Bandolera</categoria>
+    <material>Lona</material>
+    <color>Verde</color>
+    <descripcion>Bandolera cruzada con varios bolsillos para viaje.</descripcion>
+    <precio moneda="USD">47.00</precio>
+    <stock>0</stock>
+    <imagen>cartera8.jpg</imagen>
+  </cartera>
+</catalogo>

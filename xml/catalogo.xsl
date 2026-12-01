@@ -1,83 +1,64 @@
-// ==========================================================
-// validacion.js - Validación del formulario de contacto
-// Combina validación nativa de HTML5 (Constraint Validation API)
-// con mensajes de error personalizados en español.
-// ==========================================================
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0" xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
 
-const formulario = document.getElementById("form-contacto");
-const campos = formulario.querySelectorAll("input, select, textarea");
-const mensajeExito = document.getElementById("exito");
+  <xsl:output method="html" encoding="UTF-8" indent="yes"/>
 
-// Devuelve el mensaje de error para un campo, o "" si es válido
-function obtenerMensaje(campo) {
-  const v = campo.validity;
+  <xsl:template match="/catalogo">
 
-  if (v.valueMissing) {
-    if (campo.tagName === "SELECT") return "Selecciona una opción.";
-    return "Este campo es obligatorio.";
-  }
-  if (v.typeMismatch && campo.type === "email") {
-    return "Escribe un correo válido, por ejemplo: nombre@correo.com";
-  }
-  if (v.tooShort) {
-    return "Escribe al menos " + campo.minLength + " caracteres (llevas " + campo.value.length + ").";
-  }
-  if (v.patternMismatch && campo.type === "tel") {
-    return "Usa solo números, espacios, + o - (entre 7 y 15 caracteres).";
-  }
-  return "";
-}
+    <!-- ===== PARTE 1: TARJETAS ===== -->
+    <h2>Todas las carteras (<xsl:value-of select="count(cartera)"/>)</h2>
+    <div class="catalogo-grid">
+      <xsl:for-each select="cartera">
+        <article class="producto">
+          <img src="img/{imagen}" alt="{nombre}, cartera {color}" loading="lazy"/>
+          <div class="producto-info">
+            <span class="etiqueta"><xsl:value-of select="categoria"/></span>
+            <h3><xsl:value-of select="nombre"/></h3>
+            <p><xsl:value-of select="descripcion"/></p>
+            <p class="precio">
+              $<xsl:value-of select="format-number(precio, '0.00')"/>
+              <xsl:text> </xsl:text><xsl:value-of select="precio/@moneda"/>
+            </p>
+          </div>
+        </article>
+      </xsl:for-each>
+    </div>
 
-// Valida un campo y actualiza su mensaje y su estilo
-function validarCampo(campo) {
-  const error = document.getElementById("error-" + campo.id);
-  const mensaje = obtenerMensaje(campo);
+    <!-- ===== PARTE 2: TABLA ACCESIBLE ===== -->
+    <div class="tabla-wrap">
+      <table>
+        <caption>Comparativa de carteras: precio y disponibilidad</caption>
+        <thead>
+          <tr>
+            <th scope="col">Nombre</th>
+            <th scope="col">Marca</th>
+            <th scope="col">Material</th>
+            <th scope="col">Color</th>
+            <th scope="col">Precio</th>
+            <th scope="col">Disponibilidad</th>
+          </tr>
+        </thead>
+        <tbody>
+          <xsl:for-each select="cartera">
+            <xsl:sort select="nombre" order="ascending"/>
+            <tr>
+              <th scope="row"><xsl:value-of select="nombre"/></th>
+              <td><xsl:value-of select="marca"/></td>
+              <td><xsl:value-of select="material"/></td>
+              <td><xsl:value-of select="color"/></td>
+              <td>$<xsl:value-of select="format-number(precio, '0.00')"/></td>
+              <td>
+                <xsl:choose>
+                  <xsl:when test="stock = 0">Agotado</xsl:when>
+                  <xsl:when test="stock &lt; 5">Pocas unidades (<xsl:value-of select="stock"/>)</xsl:when>
+                  <xsl:otherwise>Disponible (<xsl:value-of select="stock"/>)</xsl:otherwise>
+                </xsl:choose>
+              </td>
+            </tr>
+          </xsl:for-each>
+        </tbody>
+      </table>
+    </div>
 
-  error.textContent = mensaje;
-  campo.classList.toggle("invalido", mensaje !== "");
-  campo.classList.toggle("valido", mensaje === "" && campo.value.trim() !== "");
-  campo.setAttribute("aria-invalid", mensaje !== "" ? "true" : "false");
-
-  return mensaje === "";
-}
-
-// Validar en tiempo real: al salir del campo y mientras corrige
-campos.forEach(function (campo) {
-  campo.addEventListener("blur", function () {
-    validarCampo(campo);
-  });
-  campo.addEventListener("input", function () {
-    if (campo.classList.contains("invalido")) {
-      validarCampo(campo);
-    }
-  });
-});
-
-// Validar todo al enviar
-formulario.addEventListener("submit", function (evento) {
-  evento.preventDefault();
-  mensajeExito.textContent = "";
-
-  let todoValido = true;
-  let primerError = null;
-
-  campos.forEach(function (campo) {
-    if (!validarCampo(campo)) {
-      todoValido = false;
-      if (!primerError) primerError = campo;
-    }
-  });
-
-  if (!todoValido) {
-    primerError.focus(); // lleva al usuario al primer error
-    return;
-  }
-
-  // Todo correcto (aquí normalmente se enviaría al servidor)
-  mensajeExito.textContent = "¡Gracias! Tu mensaje fue enviado correctamente.";
-  formulario.reset();
-  campos.forEach(function (campo) {
-    campo.classList.remove("valido", "invalido");
-    campo.removeAttribute("aria-invalid");
-  });
-});
+  </xsl:template>
+</xsl:stylesheet>
