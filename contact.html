@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Contáctanos para consultas sobre nuestras carteras.">
+  <title>Aurora Carteras | Contacto</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <a class="logo" href="index.html">Aurora <span>Carteras</span></a>
+    <nav aria-label="Navegación principal">
+      <ul class="nav-list">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="about.html">Nosotros</a></li>
+        <li><a href="catalog.html">Catálogo</a></li>
+        <li><a href="contact.html" aria-current="page">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <h1>Contáctanos</h1>
+
+    <section class="contact-layout">
+      <form id="form-contacto" action="#" method="post" novalidate>
+        <div class="campo">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" name="nombre" required minlength="3"
+                 autocomplete="name" aria-describedby="error-nombre">
+          <span class="error" id="error-nombre" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required
+                 autocomplete="email" aria-describedby="error-email">
+          <span class="error" id="error-email" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="telefono">Teléfono (opcional)</label>
+          <input type="tel" id="telefono" name="telefono"
+                 pattern="[0-9+\-\s]{7,15}" aria-describedby="error-telefono">
+          <span class="error" id="error-telefono" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="asunto">Asunto</label>
+          <select id="asunto" name="asunto" required aria-describedby="error-asunto">
+            <option value="">Selecciona una opción</option>
+            <option>Consulta de producto</option>
+            <option>Pedido</option>
+            <option>Reclamo</option>
+          </select>
+          <span class="error" id="error-asunto" role="alert"></span>
+        </div>
+
+        <div class="campo">
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required minlength="10"
+                    aria-describedby="error-mensaje"></textarea>
+          <span class="error" id="error-mensaje" role="alert"></span>
+        </div>
+
+        <button type="submit" class="btn">Enviar mensaje</button>
+        <p id="exito" class="exito" role="status"></p>
+      </form>
+
+      <aside class="info-contacto">
+        <h2>Información</h2>
+        <p>Correo: contacto@auroracarteras.com</p>
+        <p>Teléfono: +1 809 000 0000</p>
+        <p>Horario: lunes a sábado, 9:00 a 18:00</p>
+      </aside>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; 2026 Aurora Carteras. Proyecto académico.</p>
+  </footer>
+
+  <script src="js/validacion.js"></script>
+</body>
+</html>
